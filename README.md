@@ -26,7 +26,7 @@ Engineering production AI pipelines, macOS native applications, full-stack web p
   - Ephemeral Codex CLI integration for intelligent action item extraction and meeting summarization.
   - Model Context Protocol (MCP) server enabling AI assistants to query meeting history, transcripts, and action items.
 
-### 2. WISC / Whisp (System-Wide Voice-to-Prompt & Dictation)
+### 2. Whisp (System-Wide Voice-to-Prompt & Dictation)
 - **Architecture:** System-wide macOS daemon + Whisper inference engine + LLM style formatter + accessibility paste injector
 - **Technologies:** Python 3.12, Whisper (Groq cloud API + bundled offline whisper.cpp), Rumps, PyObjC, Accessibility APIs
 - **What was built:**
@@ -129,4 +129,5 @@ Engineering production AI pipelines, macOS native applications, full-stack web p
 ## Connect
 
 - **GitHub:** [https://github.com/Usama309](https://github.com/Usama309)
-- **Email:** vvostro43@gmail.com
+- **Email:** email.musama@gmail.com
+- **Phone:** +1 315 553 5700
