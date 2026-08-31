@@ -1,7 +1,7 @@
 # Muhammad Usama
 ### AI Systems Engineer & Full-Stack Automation Architect
 
-Engineering robust AI pipelines, macOS native applications, full-stack web platforms, and automated business operations.
+Engineering production AI pipelines, macOS native applications, full-stack web platforms, and automated business operations.
 
 ---
 
@@ -10,74 +10,105 @@ Engineering robust AI pipelines, macOS native applications, full-stack web platf
 - **AI & Speech Pipelines:** On-device speech recognition, CoreML diarization, multi-pass LLM document extraction, and Model Context Protocol (MCP) servers.
 - **Full-Stack & Cloud Architecture:** Next.js 16 (App Router), TypeScript, PHP / Laravel, Supabase, PostgreSQL, Prisma, and serverless edge deployments.
 - **macOS Desktop Engineering:** Swift 6, SwiftUI, ScreenCaptureKit, Apple SpeechAnalyzer, Python desktop daemons (rumps, PyObjC).
-- **Automation & Integrations:** Browser extensions (Chrome MV3), CRM workflows (GoHighLevel), automated scheduling systems, and data scraping pipelines.
+- **Automation & Integrations:** Browser extensions (Chrome MV3), CRM workflows (GoHighLevel), automated scheduling systems, and high-volume data scraping pipelines.
 
 ---
 
 ## Featured AI & Automation Systems
 
 ### 1. SK Note Taker
-- **Repository:** [Usama309/sk-note-taker](https://github.com/Usama309/sk-note-taker)
-- **Stack:** Swift 6, SwiftUI, Apple SpeechAnalyzer, FluidAudio CoreML, Node.js MCP, Supabase, Codex CLI
-- **Overview:** Botless, local-first macOS meeting recorder and live transcription platform. Features on-device speech-to-text, FluidAudio speaker diarization (Speaker 1..N identification), automatic meeting detection across Zoom/Teams/Meet/Slack, structured summaries via Codex CLI, local-first Supabase sync, a dedicated web review client, and an MCP stdio server.
+- **Architecture:** Local-first macOS desktop application + TypeScript MCP server + Supabase cloud sync + LAN web review client
+- **Technologies:** Swift 6, SwiftUI, ScreenCaptureKit, Apple SpeechAnalyzer, FluidAudio CoreML, Node.js, Supabase, Codex CLI
+- **What was built:**
+  - Botless, coexistence-safe mic and system audio capture.
+  - On-device speech transcription and real-time FluidAudio speaker diarization (Speaker 1..N separation).
+  - Automatic meeting detection across Zoom, Microsoft Teams, Google Meet, Slack, and Discord.
+  - Ephemeral Codex CLI integration for intelligent action item extraction and meeting summarization.
+  - Model Context Protocol (MCP) server enabling AI assistants to query meeting history, transcripts, and action items.
 
-### 2. WISC / Whisp (Voice-to-Prompt & Dictation Engine)
-- **Repository:** [Usama309/wisc-voice-to-prompt](https://github.com/Usama309/wisc-voice-to-prompt)
-- **Stack:** Python, Whisper (Groq cloud API + bundled offline whisper.cpp), Rumps, PyObjC, LLMs
-- **Overview:** System-wide voice dictation and prompt engineering tool for macOS. Operates via global hotkey across any desktop application. Captures mic audio, runs high-speed transcription, formats text using custom LLM style rules, and directly injects formatted prompts at the active cursor position.
+### 2. WISC / Whisp (System-Wide Voice-to-Prompt & Dictation)
+- **Architecture:** System-wide macOS daemon + Whisper inference engine + LLM style formatter + accessibility paste injector
+- **Technologies:** Python 3.12, Whisper (Groq cloud API + bundled offline whisper.cpp), Rumps, PyObjC, Accessibility APIs
+- **What was built:**
+  - Global hotkey listener allowing instant voice dictation across any desktop application.
+  - Dual-engine transcription: local offline inference with bundled `whisper-cli` and ultra-low-latency Groq cloud API.
+  - AI post-processing layer that cleans transcripts, removes verbal fillers, and formats text into structured AI prompts.
+  - Direct keyboard event simulation and clipboard injection at the active cursor position.
 
 ### 3. GMaps Lead Scraper & Prospect Qualifier
-- **Repository:** [Usama309/gmaps-lead-scraper](https://github.com/Usama309/gmaps-lead-scraper)
-- **Stack:** Chrome Extension MV3, Vanilla ES Modules, Browser Automation, IndexedDB
-- **Overview:** High-throughput Google Maps lead extraction and qualification extension. Features configurable weighted scoring algorithms, tile-based geographical search bounds, automated review intelligence parsing, and structured CSV export.
+- **Architecture:** Chrome MV3 extension + DOM harvesting pipeline + prospect qualification engine + CSV export
+- **Technologies:** JavaScript (Vanilla ES Modules), Chrome Extension MV3, IndexedDB, Node.js Test Runner
+- **What was built:**
+  - High-throughput Google Maps lead extraction engine with tile-based coordinate coverage.
+  - Multi-factor prospect scoring engine evaluating reviews, contact data completeness, website status, and metadata.
+  - Automated review intelligence parser and structured data export pipeline.
 
 ### 4. ClaudePilot (Codex & Claude Usage Monitor)
-- **Repository:** [Usama309/claudepilot](https://github.com/Usama309/claudepilot)
-- **Stack:** Python 3.12, Rumps, macOS LaunchAgent
-- **Overview:** Ultra-lightweight macOS menu bar utility for monitoring real-time API usage and rate limits for Claude and Codex.
+- **Architecture:** macOS menu bar application + LaunchAgent background monitor
+- **Technologies:** Python 3.12, Rumps, macOS LaunchAgent
+- **What was built:**
+  - Real-time tracking of API token consumption, cost rollups, and rate limits for Claude and Codex.
 
 ---
 
 ## Enterprise & Legal Document Automation
 
 ### 1. Estate Planning Form Application & Document Engine
-- **Repository:** `Usama309/estate-planning-form-application` (Private Client System)
-- **Stack:** PHP MVC, Dompdf, PHPWord, MySQL, Role-Based Access Control, HIPAA-ready audit logging
-- **Overview:** Comprehensive legal document generation engine. Transforms multi-section client intakes into validated, legally formatted CIMI documents (Wills, Trusts, Powers of Attorney, Healthcare Directives) with dynamic conditional logic, spouse account linking, and a secure document vault.
+- **Architecture:** PHP MVC platform + Dompdf & PHPWord renderers + MySQL relational schema + HIPAA audit engine
+- **Technologies:** PHP 8, MySQL, Dompdf, PHPWord, Bootstrap/Tailwind, Apache/Nginx
+- **What was built:**
+  - 11-section structured legal questionnaire with real-time saving and senior-friendly inline editing.
+  - Automated generation of complex legal documents (Wills, Revocable Living Trusts, Powers of Attorney, Healthcare Directives) in PDF and DOCX formats.
+  - Dynamic conditional clause rendering based on marital status, minor children, special needs beneficiaries, and successor trustees.
+  - Spouse account linking, secure multi-tenant document vault, role-based access control, and cryptographic audit logs.
 
 ### 2. TrustUs Legal Platform
-- **Repositories:** `Usama309/trustus-website` & `Usama309/trustus-portal` (Private Client System)
-- **Stack:** Laravel, Next.js, TypeScript, Tailwind CSS, Python Parity Engine
-- **Overview:** Full estate planning platform featuring automated legal intake, call transcript extraction pipelines, document parity test harnesses, and an attorney review portal.
+- **Architecture:** Laravel core engine + Next.js client portal + Fathom call audio extraction + document parity test suite
+- **Technologies:** Laravel, Next.js, TypeScript, Tailwind CSS, PostgreSQL, Python Parity Engine
+- **What was built:**
+  - End-to-end intake and legal document automation platform for estate planning practices.
+  - Audio transcription and LLM extraction pipeline converting recorded client consultation calls into structured case files.
+  - Interactive seekable HLS audio player with multi-clip evidence attribution per intake field.
+  - Comprehensive document parity engine verifying conditional legal clause rendering against golden templates.
 
 ### 3. Oregon Wills and Trust Planning (OWATP Platform)
-- **Repository:** `Usama309/owatp-platform` (Private Client System)
-- **Stack:** Laravel backend, Next.js frontend, GoHighLevel API, Supabase
-- **Overview:** Automated booking engine, consultation scheduling system, and two-way CRM sync engine handling multi-channel client intake and follow-up sequences.
+- **Architecture:** Laravel scheduling API + Next.js responsive frontend + GoHighLevel two-way synchronization
+- **Technologies:** Laravel, Next.js, Tailwind CSS, Supabase, GoHighLevel API
+- **What was built:**
+  - Multi-calendar appointment booking and consultation scheduling engine.
+  - Automated two-way synchronization with GoHighLevel CRM pipelines, custom fields, and email/SMS confirmation sequences.
 
 ### 4. scale.law Automation Engine
-- **Repository:** `Usama309/scalelaw-engine` (Private Client System)
-- **Stack:** Next.js 16, Supabase, Gemini AI, GoHighLevel automation
-- **Overview:** Automated infrastructure and marketing delivery engine for legal marketing agencies.
+- **Architecture:** Next.js 16 landing engine + Gemini AI content generator + Supabase database + GoHighLevel delivery workflows
+- **Technologies:** Next.js 16, TypeScript, Tailwind CSS, Supabase, Gemini AI, GoHighLevel API
+- **What was built:**
+  - White-label marketing automation and delivery engine built for law firm marketing agencies.
 
 ---
 
 ## Data Platforms & Productivity Products
 
 ### 1. Multi-Calendar Booking Platform
-- **Repository:** [Usama309/calendar-booking-platform](https://github.com/Usama309/calendar-booking-platform)
-- **Stack:** Next.js 16, React 19, TypeScript, PostgreSQL, Prisma 6, NextAuth v5, Google Calendar API
-- **Overview:** Self-hosted scheduling platform with multi-calendar support, conflict-free availability calculation engine, and Google Calendar OAuth two-way synchronization.
+- **Architecture:** Full-stack Next.js web application + Prisma ORM + PostgreSQL + Google Calendar OAuth integration
+- **Technologies:** Next.js 16, React 19, TypeScript, PostgreSQL, Prisma 6, NextAuth v5, Google Calendar API
+- **What was built:**
+  - Self-hosted Calendly alternative supporting unlimited calendars, custom time slots, buffers, and blackout windows.
+  - High-precision availability calculation engine preventing double-booking across local reservations and Google Calendar events.
 
 ### 2. AI Finance & Expense Management Dashboard
-- **Repository:** [Usama309/finance-app](https://github.com/Usama309/finance-app)
-- **Stack:** Next.js, Tailwind CSS, Framer Motion, Supabase PostgreSQL, Google Gemini AI
-- **Overview:** Real-time expense and revenue management dashboard with AI-driven spending pattern analysis and automated multi-device cloud synchronization.
+- **Architecture:** Next.js progressive web app + Supabase real-time database + Gemini AI analytics assistant
+- **Technologies:** Next.js, React, Tailwind CSS, Framer Motion, Supabase PostgreSQL, Google Gemini AI SDK
+- **What was built:**
+  - Real-time expense, income, and savings tracking with multi-device cloud synchronization.
+  - Conversational AI assistant analyzing spending habits and suggesting budget optimizations.
 
 ### 3. Atlas Job Intelligence Pipeline & Live Dashboard
-- **Repositories:** [Usama309/atlas-jobs-dashboard](https://github.com/Usama309/atlas-jobs-dashboard), [Usama309/atlas-auto-apply](https://github.com/Usama309/atlas-auto-apply), [Usama309/job-scraper](https://github.com/Usama309/job-scraper)
-- **Stack:** Python, Supabase Postgres, Vercel Serverless, Next.js
-- **Overview:** Automated job scraping and matching engine with live analytics dashboard and event-driven application runner.
+- **Architecture:** Hourly scraping engine + Supabase PostgreSQL transaction pooler + Next.js live dashboard + auto-apply runner
+- **Technologies:** Python, Next.js, Supabase Postgres, Vercel Serverless, Tailwind CSS
+- **What was built:**
+  - Automated job scraper and filtering pipeline collecting and categorizing remote opportunities.
+  - Fast search and filtering dashboard with live database updates.
+  - Event-driven auto-apply planner matching job descriptions with specialized resume profiles.
 
 ---
 
